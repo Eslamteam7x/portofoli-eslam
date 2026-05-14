@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── Navy palette ── */
+  --color-bg:           #060e1d;
+  --color-bg-secondary: #0a1525;
+  --color-surface:      #0f1d30;
+  --color-surface-alt:  #132237;
+  --color-border:       #1c2f4d;
+  --color-border-light: #254068;
+
+  /* ── Text ── */
+  --color-text:         #e8f2ff;
+  --color-text-muted:   #7ba8cc;
+  --color-text-subtle:  #3f607a;
+
+  /* ── Accent blue ── */
+  --color-accent:       #2680d0;
+  --color-accent-light: #4da3ff;
+  --color-accent-glow:  rgba(38, 128, 208, 0.22);
+
+  /* Aliases for shared component classes */
+  --color-bg-muted:     #0a1525;
+  --color-border-muted: #1c2f4d;
+
+  --radius-sm:  0.25rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  1rem;
+  --radius-xl:  1.5rem;
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+}
+
+/* ── Resets ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+::selection { background: var(--color-accent); color: #fff; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border-light); border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* ── Utilities ── */
+@layer utilities {
+  .section-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+  .section-padding { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .section-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+  }
+  .section-title {
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+  .divider-h {
+    width: 100%; height: 1px;
+    background: var(--color-border);
+  }
+  .divider-accent {
+    width: 3rem; height: 2px;
+    background: var(--color-accent);
+    border-radius: 1px;
+  }
+  .text-accent { color: var(--color-accent-light); }
+  .text-muted  { color: var(--color-text-muted); }
+}
+
+/* ── Components ── */
+@layer components {
+  /* Card */
+  .card-navy {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  }
+  .card-navy:hover {
+    border-color: rgba(38, 128, 208, 0.5);
+    box-shadow: 0 4px 32px rgba(38, 128, 208, 0.08);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem; padding: 0.625rem 1.5rem; font-size: 0.875rem;
+    font-weight: 500; border-radius: var(--radius-md);
+    transition: all var(--duration-base) var(--ease-smooth);
+    cursor: pointer; border: none; text-decoration: none;
+  }
+  .btn-primary  { background: var(--color-accent); color: #fff; }
+  .btn-primary:hover { background: var(--color-accent-light); transform: translateY(-1px); }
+  .btn-outline  { background: transparent; color: var(--color-accent-light); border: 1px solid var(--color-accent); }
+  .btn-outline:hover { background: rgba(38,128,208,0.12); transform: translateY(-1px); }
+  .btn-ghost    { background: transparent; color: var(--color-text-muted); }
+  .btn-ghost:hover { color: var(--color-text); background: var(--color-surface-alt); }
+
+  /* Tag */
+  .tag {
+    display: inline-flex; align-items: center;
+    padding: 0.2rem 0.65rem; font-size: 0.6875rem; font-weight: 500;
+    border-radius: 100px;
+    background: rgba(38,128,208,0.1);
+    color: var(--color-accent-light);
+    border: 1px solid rgba(38,128,208,0.22);
+  }
+
+  /* Contact item */
+  .contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.8125rem; color: var(--color-text-muted);
+    padding: 0.45rem 0;
+  }
+  .contact-icon {
+    width: 1.75rem; height: 1.75rem;
+    background: rgba(38,128,208,0.12);
+    border: 1px solid rgba(38,128,208,0.2);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-accent-light);
+  }
+
+  /* Skill bar */
+  .skill-bar-track {
+    height: 5px; background: var(--color-border);
+    border-radius: 3px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  }
+
+  /* Service card */
+  .service-card {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.75rem; padding: 1.5rem 1rem; text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .service-card:hover {
+    border-color: rgba(38,128,208,0.5);
+    transform: translateY(-3px);
+  }
+  .service-icon-wrap {
+    width: 3rem; height: 3rem;
+    background: rgba(38,128,208,0.12);
+    border: 1px solid rgba(38,128,208,0.2);
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-accent-light);
+  }
+
+  /* Tool logo card */
+  .tool-card {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.5rem; padding: 1rem 0.5rem; text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    transition: border-color 0.25s;
+  }
+  .tool-card:hover { border-color: rgba(38,128,208,0.45); }
+  .tool-logo {
+    font-size: 0.625rem; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--color-text);
+    padding: 0.35rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(38,128,208,0.15);
+    border: 1px solid rgba(38,128,208,0.25);
+  }
+}

@@ -1,0 +1,16 @@
+This folder holds all static assets served at the root URL path.
+
+Suggested structure:
+  /public
+  ├── favicon.ico          ← Browser tab icon
+  ├── og-image.png         ← Open Graph social share image (1200×630)
+  ├── icons/               ← SVG icons / app icons
+  │   ├── icon-192.png
+  │   └── icon-512.png
+  ├── images/              ← Static images (profile photo, etc.)
+  │   └── avatar.jpg
+  └── resume/
+      └── resume.pdf       ← Downloadable CV
+
+Files here are accessible at: https://yourdomain.com/<filename>
+e.g. /public/resume/resume.pdf → https://yourdomain.com/resume/resume.pdf
